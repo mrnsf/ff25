@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF25 - Fantasy Football Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏈</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🏈</span>
+                <h1>FF25 Fantasy Football Assistant</h1>
+            </div>
+            <div class="status-bar">
+                <div class="status-item" id="system-status">
+                    <span class="status-dot"></span>
+                    <span>System Status</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="welcome-section">
+                <h2>Welcome to Your Fantasy Football Command Center</h2>
+                <p>Advanced ML-powered lineup optimization with real-time news analysis and comprehensive statistics.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Main Application -->
+                <div class="service-card primary">
+                    <div class="service-header">
+                        <span class="service-icon">⚡</span>
+                        <h3>Fantasy App</h3>
+                        <span class="service-status" data-service="app"></span>
+                    </div>
+                    <p>Main fantasy football application with lineup recommendations and team management.</p>
+                    <div class="service-actions">
+                        <a href="/app" class="btn btn-primary">Open App</a>
+                        <a href="/api/health" class="btn btn-secondary" target="_blank">API Health</a>
+                    </div>
+                    <div class="service-features">
+                        <span class="feature">Lineup Optimization</span>
+                        <span class="feature">Team Management</span>
+                        <span class="feature">Waiver Wire</span>
+                    </div>
+                </div>
+
+                <!-- ML Engine -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <span class="service-icon">🤖</span>
+                        <h3>ML Engine</h3>
+                        <span class="service-status" data-service="ml"></span>
+                    </div>
+                    <p>Advanced machine learning models for player performance prediction and lineup optimization.</p>
+                    <div class="service-actions">
+                        <a href="/ml/health" class="btn btn-primary" target="_blank">ML Dashboard</a>
+                        <button class="btn btn-secondary" onclick="trainModels()">Train Models</button>
+                    </div>
+                    <div class="service-features">
+                        <span class="feature">LightGBM</span>
+                        <span class="feature">CatBoost</span>
+                        <span class="feature">Ensemble</span>
+                    </div>
+                </div>
+
+                <!-- Stats Service -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <span class="service-icon">📊</span>
+                        <h3>Stats Engine</h3>
+                        <span class="service-status" data-service="stats"></span>
+                    </div>
+                    <p>NFL statistics processing using nflverse data with advanced analytics and matchup analysis.</p>
+                    <div class="service-actions">
+                        <a href="/stats/health" class="btn btn-primary" target="_blank">Stats Dashboard</a>
+                        <a href="/stats/mapping/coverage" class="btn btn-secondary" target="_blank">Player Mapping</a>
+                    </div>
+                    <div class="service-features">
+                        <span class="feature">nflverse Data</span>
+                        <span class="feature">Usage Metrics</span>
+                        <span class="feature">Defense Analysis</span>
+                    </div>
+                </div>
+
+                <!-- News Service -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <span class="service-icon">📰</span>
+                        <h3>News Engine</h3>
+                        <span class="service-status" data-service="news"></span>
+                    </div>
+                    <p>Real-time NFL news analysis with local LLM processing for injury updates and role changes.</p>
+                    <div class="service-actions">
+                        <a href="/news/health" class="btn btn-primary" target="_blank">News Dashboard</a>
+                        <a href="/news/news/summary" class="btn btn-secondary" target="_blank">News Summary</a>
+                    </div>
+                    <div class="service-features">
+                        <span class="feature">Google News RSS</span>
+                        <span class="feature">LLM Analysis</span>
+                        <span class="feature">Sentiment Scoring</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="syncESPNData()">
+                        <span class="action-icon">🔄</span>
+                        <span>Sync ESPN Data</span>
+                    </button>
+                    <button class="action-btn" onclick="generateLineup()">
+                        <span class="action-icon">⚡</span>
+                        <span>Generate Lineup</span>
+                    </button>
+                    <button class="action-btn" onclick="fetchNews()">
+                        <span class="action-icon">📰</span>
+                        <span>Update News</span>
+                    </button>
+                    <button class="action-btn" onclick="checkWaivers()">
+                        <span class="action-icon">🔍</span>
+                        <span>Check Waivers</span>
+                    </button>
+                    <button class="action-btn" onclick="recordResults()">
+                        <span class="action-icon">📝</span>
+                        <span>Record Results</span>
+                    </button>
+                    <button class="action-btn" onclick="viewAccuracy()">
+                        <span class="action-icon">📈</span>
+                        <span>View Accuracy</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="team-selection">
+                <h3>Team Selection</h3>
+                <div class="team-selector-container">
+                    <div class="current-team" id="current-team">
+                        <span class="team-icon">👤</span>
+                        <span id="selected-team-name">No team selected</span>
+                        <button class="btn btn-secondary" onclick="showTeamSelector()">Change Team</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ml-performance">
+                <h3>ML Model Performance</h3>
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <div class="performance-header">
+                            <span class="performance-icon">🎯</span>
+                            <h4>Decision Accuracy</h4>
+                        </div>
+                        <div class="performance-value" id="decision-accuracy">--</div>
+                        <div class="performance-label">Start/Sit Decisions</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-header">
+                            <span class="performance-icon">📊</span>
+                            <h4>Points Accuracy</h4>
+                        </div>
+                        <div class="performance-value" id="points-accuracy">--</div>
+                        <div class="performance-label">Mean Absolute Error</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-header">
+                            <span class="performance-icon">🔮</span>
+                            <h4>Confidence</h4>
+                        </div>
+                        <div class="performance-value" id="model-confidence">--</div>
+                        <div class="performance-label">Average Confidence</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-header">
+                            <span class="performance-icon">📈</span>
+                            <h4>Predictions</h4>
+                        </div>
+                        <div class="performance-value" id="total-predictions">--</div>
+                        <div class="performance-label">Total This Season</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-info">
+                <h3>System Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>League ID:</label>
+                        <span id="league-id">1000540</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Season:</label>
+                        <span id="season">2025</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Selected Team:</label>
+                        <span id="team-id">--</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Current Week:</label>
+                        <span id="current-week">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 FF25 Fantasy Football Assistant - Advanced ML-Powered Analytics</p>
+            <div class="footer-links">
+                <a href="https://github.com/mrnsf/ff25" target="_blank">GitHub</a>
+                <a href="/api/health" target="_blank">System Health</a>
+                <a href="#" onclick="showHelp()">Help</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p id="loading-message">Processing...</p>
+    </div>
+
+    <!-- Team Selector Modal -->
+    <div id="team-selector-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Your Team</h3>
+                <button class="modal-close" onclick="hideTeamSelector()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="teams-loading" class="loading-message">Loading teams...</div>
+                <div id="teams-grid" class="teams-grid hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Recording Modal -->
+    <div id="results-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Record Actual Results</h3>
+                <button class="modal-close" onclick="hideResultsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="results-form">
+                    <div class="form-group">
+                        <label>Week:</label>
+                        <select id="results-week">
+                            <!-- Options populated by JS -->
+                        </select>
+                    </div>
+                    <div id="results-players" class="results-players">
+                        <!-- Player results populated by JS -->
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="submitResults()">Record Results</button>
+                        <button class="btn btn-secondary" onclick="hideResultsModal()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notifications" class="notifications"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
